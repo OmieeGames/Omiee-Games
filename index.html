@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b14">
+  <meta name="description" content="Omiee's Games — a collection of free browser games.">
+  <title>Omiee's Games</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/games.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Omiee's Games home"><span class="brand-mark">O</span><span>OMIEE'S <b>GAMES</b></span></a>
+    <nav><a href="#games">Games</a><a href="#about">About</a></nav>
+    <button class="menu-btn" id="themeBtn" aria-label="Toggle theme" title="Toggle theme">☼</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="pulse"></span> YOUR ARCADE STARTS HERE</p>
+        <h1>PLAY MORE.<br><span>HAVE FUN.</span></h1>
+        <p class="hero-sub">Welcome to Omiee's Games — a personal arcade packed with quick, free games. Pick a game and jump right in.</p>
+        <a class="primary-btn" href="#games">Explore games <span>↘</span></a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+        <div class="arcade-card"><div class="arcade-screen"><span>PRESS</span><strong>START</strong><small>PLAYER 01</small></div><div class="arcade-controls"><i></i><i></i><i></i><i></i></div></div>
+        <span class="float-chip chip-one">✦ ARCADE</span><span class="float-chip chip-two">LEVEL UP</span>
+      </div>
+    </section>
+
+    <section class="stats" aria-label="Arcade information">
+      <div><strong id="gameCount">04</strong><span>PLAYABLE GAMES</span></div>
+      <div><strong>FREE</strong><span>NO DOWNLOAD</span></div>
+      <div><strong>YOU</strong><span>SET THE HIGH SCORE</span></div>
+    </section>
+
+    <section class="games-section" id="games">
+      <div class="section-heading">
+        <div><p class="eyebrow">CHOOSE YOUR CHALLENGE</p><h2>Game <span>zone.</span></h2></div>
+        <label class="search-box"><span>⌕</span><input id="gameSearch" type="search" placeholder="Search games..." aria-label="Search games"></label>
+      </div>
+      <div class="game-grid" id="gameGrid">
+        <article class="game-card" data-search="snake arcade classic">
+          <div class="game-cover cover-snake"><span class="cover-tag">ARCADE</span><div class="snake-art">〰️<b>●</b></div></div>
+          <div class="game-info"><div><h3>Neon Snake</h3><p>Eat, grow, and avoid yourself.</p></div><span class="game-number">01</span></div>
+          <div class="game-bottom"><span class="best-score">Best: <b data-best="snake">0</b></span><button class="play-btn" data-game="snake">Play now <span>→</span></button></div>
+        </article>
+        <article class="game-card" data-search="memory cards puzzle">
+          <div class="game-cover cover-memory"><span class="cover-tag">PUZZLE</span><div class="memory-art"><i>✦</i><i>?</i><i>◆</i><i>?</i></div></div>
+          <div class="game-info"><div><h3>Memory Match</h3><p>Find all matching pairs.</p></div><span class="game-number">02</span></div>
+          <div class="game-bottom"><span class="best-score">Best: <b data-best="memory">—</b></span><button class="play-btn" data-game="memory">Play now <span>→</span></button></div>
+        </article>
+        <article class="game-card" data-search="tic tac toe strategy">
+          <div class="game-cover cover-ttt"><span class="cover-tag">STRATEGY</span><div class="ttt-art"><b>×</b><i>○</i><b>×</b></div></div>
+          <div class="game-info"><div><h3>Tic-Tac-Toe</h3><p>Challenge a friend locally.</p></div><span class="game-number">03</span></div>
+          <div class="game-bottom"><span class="best-score">Wins: <b data-best="ttt">0</b></span><button class="play-btn" data-game="ttt">Play now <span>→</span></button></div>
+        </article>
+        <article class="game-card" data-search="rock paper scissors quick">
+          <div class="game-cover cover-rps"><span class="cover-tag">QUICK PLAY</span><div class="rps-art"><span>✊</span><span>✋</span><span>✌️</span></div></div>
+          <div class="game-info"><div><h3>Rock Paper Scissors</h3><p>Can you beat the computer?</p></div><span class="game-number">04</span></div>
+          <div class="game-bottom"><span class="best-score">Wins: <b data-best="rps">0</b></span><button class="play-btn" data-game="rps">Play now <span>→</span></button></div>
+        </article>
+      </div>
+      <p class="empty-state" id="emptyState" hidden>No games found. Try another search.</p>
+    </section>
+
+    <section class="about-section" id="about"><div class="about-icon">✦</div><div><p class="eyebrow">MADE FOR FUN</p><h2>Small games.<br><span>Big fun.</span></h2><p>Omiee's Games is a lightweight browser arcade. Games run on your device, and personal bests are stored in this browser only.</p></div></section>
+  </main>
+
+  <footer><a class="brand footer-brand" href="#"><span class="brand-mark">O</span><span>OMIEE'S <b>GAMES</b></span></a><span>© <span id="year"></span> Omiee's Games. Made to play.</span><a href="#games">Back to games ↑</a></footer>
+
+  <div class="modal" id="gameModal" aria-hidden="true">
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header"><div><p class="eyebrow">NOW PLAYING</p><h2 id="modalTitle">Game</h2></div><button class="close-btn" id="closeModal" aria-label="Close game">×</button></div>
+      <div id="gameContent" class="game-content"></div>
+    </div>
+  </div>
+</body>
+</html>

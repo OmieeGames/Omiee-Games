@@ -1,0 +1,18 @@
+{
+  "name": "Omiee's Games",
+  "short_name": "Omiee's Games",
+  "description": "20 free original browser games.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#080b18",
+  "theme_color": "#080b18",
+  "icons": [
+    {
+      "src": "assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
